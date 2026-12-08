@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="54" height="81" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="670 575 1740 2625"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil0 {fill:#EA8915}
+    .fil1 {fill:#4C4C4D}
+    .fil3 {fill:#EFE9E1;fill-rule:nonzero}
+    .fil2 {fill:#EA8915;fill-rule:nonzero}
+   ]]>
+  </style>
+   <mask id="id0">
+  <radialGradient id="id1" gradientUnits="userSpaceOnUse" cx="2026.26" cy="1093.86" r="0" fx="2026.26" fy="1093.86">
+   <stop offset="0" style="stop-opacity:1; stop-color:white"/>
+   <stop offset="0.219608" style="stop-opacity:0; stop-color:white"/>
+   <stop offset="0.388235" style="stop-opacity:0.270588; stop-color:white"/>
+   <stop offset="0.54902" style="stop-opacity:0.470588; stop-color:white"/>
+   <stop offset="0.788235" style="stop-opacity:0.811765; stop-color:white"/>
+   <stop offset="1" style="stop-opacity:0.811765; stop-color:white"/>
+  </radialGradient>
+    <rect style="fill:url(#id1)" x="2024.76" y="1092.36" width="233.26" height="792.74"/>
+   </mask>
+   <mask id="id2">
+  <radialGradient id="id3" gradientUnits="userSpaceOnUse" cx="1559.16" cy="1914.56" r="0" fx="1559.16" fy="1914.56">
+   <stop offset="0" style="stop-opacity:0; stop-color:white"/>
+   <stop offset="0.258824" style="stop-opacity:0; stop-color:white"/>
+   <stop offset="0.380392" style="stop-opacity:0.470588; stop-color:white"/>
+   <stop offset="0.478431" style="stop-opacity:0.811765; stop-color:white"/>
+   <stop offset="0.678431" style="stop-opacity:0.811765; stop-color:white"/>
+   <stop offset="0.941176" style="stop-opacity:0.811765; stop-color:white"/>
+   <stop offset="1" style="stop-opacity:0.811765; stop-color:white"/>
+  </radialGradient>
+    <rect style="fill:url(#id3)" x="1557.66" y="1913.06" width="470.91" height="644.71"/>
+   </mask>
+ </defs>
+ <g id="Layer_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <polygon class="fil2" points="918.02,1497.68 918.11,1497.68 "/>
+  <path class="fil2" d="M2393.02 584.43l-146.09 0c-121.44,0 -219.9,98.46 -219.9,219.9l0 1055.64c0.49,9.79 0.74,19.58 0.74,29.54 -1.69,247.9 -208.22,447.13 -458.81,436.95 -227.99,-9.26 -413.44,-195.27 -421.95,-423.3 -9.36,-251.08 191.4,-457.48 440.3,-457.48 217.72,0 415.58,154.03 439.72,408.42l0 -473.2c-118.76,-105.52 -278.02,-165.47 -446.31,-163.85 -358.69,3.46 -653.93,294.29 -662.49,652.88 -9.02,377.09 294.02,685.58 669.08,685.58 366.9,0 664.76,-295.23 669.11,-661.06 0.09,-2.72 0.09,-5.43 0.09,-8.15l0 -1023.1c0,-113.44 -0.67,-185.19 26.08,-220.17 32.91,-40.63 77.65,-47.83 143.48,-58.61l-33.06 0z"/>
+  <path class="fil2" style="mask:url(#id0)" d="M2027.02 1093.86l-0.77 287.11c55.78,46.91 233.17,217.73 230.22,502.63l0 -685.28 -229.46 -104.45z"/>
+  <path class="fil2" d="M2393.06 3187.28l-146.1 0c-121.44,0 -219.89,-98.45 -219.89,-219.91l0 -1055.64c0.5,-9.79 0.74,-19.58 0.74,-29.53 -1.69,-247.91 -208.23,-447.14 -458.81,-436.96 -228,9.26 -413.45,195.27 -421.96,423.31 -9.36,251.08 197.04,460.59 440.31,457.48 220.28,-2.82 419.11,-149.11 439.72,-414.3l3.39 475c-127.54,110.4 -281.37,170.62 -449.66,169 -230.2,1.2 -435.78,-113.26 -564.18,-321.98 -39.92,88.74 -155.91,198.68 -307.61,201.12 145.11,-101.94 210.71,-472.48 209.26,-533.11 -9,-377.09 294.04,-685.56 669.09,-685.56 366.9,0 664.76,295.22 669.12,661.05 0.08,2.72 0.08,5.43 0.08,8.15l0 1023.11c0,113.45 -0.65,185.19 26.09,220.16 32.91,40.63 77.65,47.83 143.47,58.61l-33.06 0z"/>
+  <path class="fil2" style="mask:url(#id2)" d="M1582.59 2326.06c220.27,-2.81 421.15,-152 443.67,-411.5l0.81 476.18c-126.12,111.76 -298.11,171.15 -467.91,165.11 15.55,-18.16 37.94,-49.64 36.07,-133.95 0,-11.23 -3.1,-52.38 -12.64,-95.83z"/>
+ </g>
+</svg>
+
