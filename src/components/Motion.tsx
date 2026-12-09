@@ -10,7 +10,7 @@ gsap.ticker.lagSmoothing(0);
 export const motionQuery = '(prefers-reduced-motion: no-preference)';
 export const reducedMotion = () => !matchMedia(motionQuery).matches;
 
-export function usePageMotion() {
+export function usePageMotion(route: string) {
   useLayoutEffect(() => {
     const root = document.getElementById('main');
     if (!root) return;
@@ -59,6 +59,7 @@ export function usePageMotion() {
         resetCounts.push(() => { el.textContent = initial; });
       });
 
+      if (element('.hero')) {
       gsap.from('.ht-in', { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: wait });
       const hero = gsap.timeline({
         defaults: { ease: 'none' },
@@ -68,13 +69,15 @@ export function usePageMotion() {
         .to('.hero-sub, .hero-foot', { y: -28, opacity: 0, duration: 0.35 }, 0)
         .to('.ht-line:first-child', { x: () => -window.innerWidth * 0.65, opacity: 0, duration: 0.72 }, 0.12)
         .to('.ht-line:last-child', { x: () => window.innerWidth * 0.65, opacity: 0, duration: 0.72 }, 0.12);
+      if (element('.hero-book')) hero.to('.hero-book', { y: -40, opacity: 0, duration: 0.4 }, 0.05);
+      }
 
-      gsap.from('.jr-line-fill', {
+      if (element('.journey')) gsap.from('.jr-line-fill', {
         scaleX: 0, scaleY: 0, ease: 'none',
         scrollTrigger: { trigger: element('.journey'), start: 'top 80%', end: 'bottom 70%', scrub: true },
       });
 
-      gsap.from('.final-curtain', {
+      if (element('.final')) gsap.from('.final-curtain', {
         scaleY: 1, duration: 1.25, ease: 'expo.inOut',
         scrollTrigger: { trigger: element('.final'), start: 'top 85%', once: true },
       });
@@ -94,6 +97,6 @@ export function usePageMotion() {
       };
     }, root);
     return () => mm.revert();
-  }, []);
+  }, [route]);
 }
 

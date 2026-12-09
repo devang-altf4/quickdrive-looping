@@ -50,7 +50,7 @@ export default function Enquiry({ selection }: { selection: Selection }) {
           {fleet.map(([car]) => <option key={car}>{car}</option>)}
         </select></label>
       </div>
-      <button className="btn btn-orange" type="submit">Send enquiry on WhatsApp <span aria-hidden="true">↗</span></button>
+      <button className="btn btn-orange" type="submit">Send enquiry on WhatsApp</button>
     </form>
   );
 }

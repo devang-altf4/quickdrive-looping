@@ -1,9 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import gsap from 'gsap';
 import { branches, call, phone, socials, whatsapp } from '../content';
 import { motionQuery, reducedMotion } from './Motion';
+import Icon from './Icon';
+import { navigate } from '../lib/booking';
 
-const links = [['Fleet', '#fleet'], ['Plans', '#plans'], ['Why us', '#why-us'], ['Branches', '#branches'], ['FAQ', '#faq']];
+const links = [['Fleet', '/#fleet'], ['Plans', '/#plans'], ['Why us', '/#why-us'], ['Branches', '/#branches'], ['FAQ', '/#faq']];
+const route = (href: string, after?: () => void) => (e: MouseEvent) => { e.preventDefault(); after?.(); navigate(href); };
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -31,16 +34,16 @@ export function Header() {
     return () => window.removeEventListener('keydown', escape);
   }, [open]);
 
-  const navLinks = links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>);
+  const navLinks = links.map(([label, href]) => <a key={href} href={href} onClick={route(href, () => setOpen(false))}>{label}</a>);
   return (
     <header className="site-header" ref={bar}>
       <div className="header-bar wrap">
-        <a className="logo" href="#top" aria-label="Quick Drive, home" onClick={() => setOpen(false)}>
+        <a className="logo" href="/" aria-label="Quick Drive, home" onClick={route('/', () => { setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); })}>
           <img src="/img/qd-logo-light.svg" width="118" height="40" alt="" />
         </a>
         <nav className="nav" aria-label="Main navigation">{navLinks}</nav>
         <div className="header-actions">
-          <a href={whatsapp} className="btn btn-line btn-sm">WhatsApp <span aria-hidden="true">↗</span></a>
+          <a href={whatsapp} className="btn btn-line btn-sm">WhatsApp</a>
           <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}><i /><i /></button>
         </div>
@@ -103,17 +106,17 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div><img className="footer-logo" src="/img/qd-logo-light.svg" alt="Quick Drive" /><p>Rent smart, drive easy.</p></div>
-        <div><h2>Branches</h2>{branches.map(([city]) => <a key={city} href="#branches">{city}</a>)}</div>
-        <div><h2>Contact</h2><a href={call}>{phone}</a><a href="mailto:info@quickdrive.ae">info@quickdrive.ae</a><a href={whatsapp}>WhatsApp ↗</a></div>
-        <div><h2>Socials</h2>{socials.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
+        <div><h2>Branches</h2>{branches.map(([city]) => <a key={city} href="/#branches" onClick={route('/#branches')}>{city}</a>)}</div>
+        <div><h2>Contact</h2><a href={call}>{phone}</a><a href="mailto:info@quickdrive.ae">info@quickdrive.ae</a><a href={whatsapp}>WhatsApp</a></div>
+        <div><h2>Socials</h2>{socials.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noreferrer">{label}</a>)}</div>
       </div>
       <div className="footer-word wrap" aria-hidden="true">{Array.from('QUICK DRIVE', (c, i) => <span className="foil" key={i}>{c === ' ' ? '\u00a0' : c}</span>)}</div>
-      <div className="wrap footer-base"><span>© 2026 Quick Drive Car Rentals LLC</span><a href="#top">Back to top ↑</a></div>
+      <div className="wrap footer-base"><span>© 2026 Quick Drive Car Rentals LLC</span><a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Back to top <Icon name="up" size={13} /></a></div>
     </footer>
   );
 }
 
 export function MobileActions() {
-  return <nav className="mobile-actions" aria-label="Quick contact"><a href={call}>Call</a><a href={whatsapp}>WhatsApp <span aria-hidden="true">↗</span></a></nav>;
+  return <nav className="mobile-actions" aria-label="Quick contact"><a href={call}>Call</a><a href={whatsapp}>WhatsApp</a></nav>;
 }
 

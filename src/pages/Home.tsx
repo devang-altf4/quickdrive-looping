@@ -5,9 +5,12 @@ import HeroFilm from '../components/HeroFilm';
 import Fleet, { type Enquire } from '../components/Fleet';
 import Enquiry, { type Selection } from '../components/Enquiry';
 import { motionQuery } from '../components/Motion';
+import BookingWidget from '../components/BookingWidget';
+import Icon from '../components/Icon';
+import { useMedia } from '../lib/useMedia';
 import { branches, call, categories, contacts, faqs, films, hours, included, phone, plans, reviews, reviewsLink, steps, whatsapp } from '../content';
 
-function Hero() {
+function Hero({ wide }: { wide: boolean }) {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-sticky">
@@ -21,10 +24,11 @@ function Hero() {
           <div className="hero-sub hero-details" data-reveal data-now>
             <p>Affordable daily, weekly &amp; monthly car hire</p>
             <div className="actions">
-              <a className="btn btn-orange" href="#fleet">Browse fleet <span aria-hidden="true">↓</span></a>
-              <a className="btn btn-line" href={whatsapp}>WhatsApp quote <span aria-hidden="true">↗</span></a>
+              <a className="btn btn-orange" href="#fleet">Browse fleet <Icon name="down" /></a>
+              <a className="btn btn-line" href={whatsapp}>WhatsApp quote</a>
             </div>
           </div>
+          {wide && <div className="hero-book"><BookingWidget className="booking-hero" /></div>}
           <dl className="hero-foot">
             <div><dt><span data-count="1000">1,000</span>+</dt><dd>Cars on fleet</dd></div>
             <div><dt><span data-count="4.6" data-decimals="1">4.6</span>★</dt><dd><span data-count="1400">1,400</span>+ Google reviews</dd></div>
@@ -101,17 +105,17 @@ function Categories() {
 
 function Plans({ enquire }: { enquire: Enquire }) {
   return (
-    <section className="wrap section" id="plans" aria-labelledby="plans-title">
+    <section className="section light" id="plans" aria-labelledby="plans-title"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Plans</p><h2 id="plans-title" className="h2" data-split>Rent on your terms.</h2></div>
       <div className="plan-grid" data-reveal="stagger">
         {plans.map(([name, rate, copy], i) => <article className={'plan-card ' + (i === 2 ? 'plan-featured' : '')} key={name}>
           <h3>{name}</h3>
           {i === 2 && <span className="best">Best value</span>}
           <p className="plan-rate">{rate}</p><p>{copy}</p>
-          <button className={'btn btn-sm ' + (i === 2 ? 'btn-orange' : 'btn-line')} type="button" onClick={() => enquire(undefined, name as Selection['plan'])}>Enquire <span aria-hidden="true">↗</span></button>
+          <button className={'btn btn-sm ' + (i === 2 ? 'btn-orange' : 'btn-line')} type="button" onClick={() => enquire(undefined, name as Selection['plan'])}>Enquire <Icon name="right" /></button>
         </article>)}
       </div>
-    </section>
+    </div></section>
   );
 }
 
@@ -172,23 +176,23 @@ function Journey() {
 
 function Included() {
   return (
-    <section className="wrap section split-section">
+    <section className="section light included"><div className="wrap split-section">
       <div><p className="eyebrow">Every rental</p><h2 className="h2" data-split>What’s included.</h2></div>
       <div>
-        <ul className="included-list">{included.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+        <ul className="included-list">{included.map((item) => <li key={item}><Icon name="check" />{item}</li>)}</ul>
         <p className="section-note">Super CDW is available at AED 25/day or AED 250/month.</p>
       </div>
-    </section>
+    </div></section>
   );
 }
 
 function Reviews() {
   return (
-    <section className="section reviews">
+    <section className="section reviews light">
       <div className="wrap">
         <div className="section-head section-head-row">
           <div><p className="eyebrow">Google reviews</p><h2 className="h2" data-split>From our renters.</h2></div>
-          <a className="text-link" href={reviewsLink} target="_blank" rel="noreferrer">4.6★ · 1,400+ Google reviews ↗</a>
+          <a className="text-link" href={reviewsLink} target="_blank" rel="noreferrer">4.6★ · 1,400+ Google reviews</a>
         </div>
         <div className="review-grid" data-reveal="stagger">{reviews.map(([name, copy]) => <figure key={name}>
           <span className="stars" aria-label="5 out of 5 stars">★★★★★</span>
@@ -212,7 +216,7 @@ function Branches() {
             <button className={active === i ? 'active' : ''} key={city} aria-pressed={selected === i} type="button"
               onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPreview(i); }}
               onFocus={() => setPreview(i)} onBlur={() => setPreview(null)} onClick={() => setSelected(i)}>
-              <span><strong>{city}</strong><span>{branch} · {address}</span></span><span aria-hidden="true">↗</span>
+              <span><strong>{city}</strong><span>{branch} · {address}</span></span><Icon name="up-right" />
             </button>
           ))}
         </div>
@@ -252,17 +256,18 @@ function Documents() {
 
 function FAQ() {
   return (
-    <section className="section wrap split-section" id="faq" aria-labelledby="faq-title">
+    <section className="section light faq" id="faq" aria-labelledby="faq-title"><div className="wrap split-section">
       <div><p className="eyebrow">FAQ</p><h2 id="faq-title" className="h2" data-split>Good to know.</h2></div>
       <div className="faq-list">
         {faqs.map(([question, answer]) => <details key={question} name="rental-faq"><summary>{question}<span aria-hidden="true" /></summary><p>{answer}</p></details>)}
       </div>
-    </section>
+    </div></section>
   );
 }
 
 export default function Home() {
   const [selection, setSelection] = useState<Selection>({});
+  const wide = useMedia('(min-width: 1100px) and (min-height: 640px)');
   const enquiry = useRef<HTMLHeadingElement>(null);
   const enquire: Enquire = (car, plan) => {
     setSelection((previous) => ({ car, plan, revision: (previous.revision ?? 0) + 1 }));
@@ -272,7 +277,9 @@ export default function Home() {
 
   return (
     <>
-      <Hero /><About /><Fleet enquire={enquire} /><Categories /><Plans enquire={enquire} /><Why />
+      <Hero wide={wide} />
+      {!wide && <section className="booking-band" aria-label="Find a car"><div className="wrap"><BookingWidget /></div></section>}
+      <About /><Fleet enquire={enquire} /><Categories /><Plans enquire={enquire} /><Why />
       <Journey /><Included /><Reviews /><Branches /><Documents /><FAQ />
       <section className="final" id="enquiry" aria-labelledby="enquiry-title">
         <HeroFilm name="open-road" />
@@ -280,7 +287,7 @@ export default function Home() {
         <div className="wrap final-inner">
           <div className="final-copy">
             <h2 className="h2 foil" id="enquiry-title" ref={enquiry} tabIndex={-1}>Ready to hit<br />the road?</h2>
-            <div className="actions"><a className="btn btn-line" href={call}>Call {phone}</a><a className="btn btn-line" href={whatsapp}>WhatsApp ↗</a></div>
+            <div className="actions"><a className="btn btn-line" href={call}>Call {phone}</a><a className="btn btn-line" href={whatsapp}>WhatsApp</a></div>
           </div>
           <Enquiry selection={selection} />
         </div>
