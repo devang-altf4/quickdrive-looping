@@ -12,6 +12,9 @@ export default function Car({ slug }: { slug: string }) {
   const [form, setForm] = useState<Booking>(() => booking ?? emptyBooking());
   const [picked, setPicked] = useState<number[]>([]);
   const [error, setError] = useState('');
+  const [guest, setGuest] = useState({ name: '', phone: '', consent: false });
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [requestKey] = useState(() => crypto.randomUUID());
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
   useEffect(() => { document.title = car ? 'Rent ' + car[0] + ' in Dubai | Quick Drive' : 'Car not found | Quick Drive'; }, [car]);
 
@@ -33,22 +36,44 @@ export default function Car({ slug }: { slug: string }) {
     ['seat', seats + ' seater'], ['gear', 'Automatic'], ['fuel', 'Petrol'], ['bag', '2 bags'], ['door', '4 doors'], ['road', 'Fuel: same to same'],
   ];
 
-  const book = (event: FormEvent) => {
+  const whatsappText = (b: Booking) => [
+    'Hi Quick Drive, I’d like to book the ' + name + '.',
+    'Pick-up: ' + b.pickup + ', ' + formatDay(b.fromDate) + ' ' + b.fromTime,
+    'Drop-off: ' + b.dropoff + ', ' + formatDay(b.toDate) + ' ' + b.toTime,
+    'Days: ' + days,
+    picked.length ? 'Extras: ' + picked.map((i) => extras[i][0]).join(', ') : '',
+    'Estimated total: AED ' + number.format(total),
+  ].filter(Boolean).join('\n');
+
+  const book = async (event: FormEvent) => {
     event.preventDefault();
+    if (status === 'sending') return;
     if (!form.pickup) return setError('Choose a pick-up location.');
     if (!form.same && !form.dropoff) return setError('Choose a drop-off location.');
     if (days < 2) return setError('A minimum booking of two days is required.');
+    if (guest.name.trim().length < 2) return setError('Enter your full name.');
+    if (guest.phone.replace(/\D/g, '').length < 9) return setError('Enter your WhatsApp number.');
+    if (!guest.consent) return setError('Please agree to be contacted on WhatsApp.');
     const b = { ...form, dropoff: form.same ? form.pickup : form.dropoff };
     setBooking(b);
-    const message = [
-      'Hi Quick Drive, I’d like to book the ' + name + '.',
-      'Pick-up: ' + b.pickup + ', ' + formatDay(b.fromDate) + ' ' + b.fromTime,
-      'Drop-off: ' + b.dropoff + ', ' + formatDay(b.toDate) + ' ' + b.toTime,
-      'Days: ' + days,
-      picked.length ? 'Extras: ' + picked.map((i) => extras[i][0]).join(', ') : '',
-      'Estimated total: AED ' + number.format(total),
-    ].filter(Boolean).join('\n');
-    window.open('https://wa.me/971505259245?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': requestKey },
+        body: JSON.stringify({
+          name: guest.name, phone: guest.phone, consent: true, car: slug,
+          pickupLocation: b.pickup, dropoffLocation: b.dropoff,
+          pickupAt: b.fromDate + 'T' + b.fromTime, returnAt: b.toDate + 'T' + b.toTime,
+          extras: picked.map((i) => extras[i][0]), pageUrl: location.href,
+        }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) { setStatus('idle'); return setError(result.message || 'We could not send your booking. Please try again or WhatsApp us.'); }
+      setStatus('sent');
+    } catch {
+      setStatus('idle');
+      setError('We could not send your booking. Please try again or WhatsApp us.');
+    }
   };
 
   return (
@@ -120,8 +145,20 @@ export default function Car({ slug }: { slug: string }) {
             </fieldset>
             <div className="cb-line"><span>Refundable deposit</span><span>AED 1,000</span></div>
             <div className="cb-line cb-total"><span>Estimated total</span><strong>AED {number.format(total)}</strong></div>
-            {error && <p className="bk-error" role="alert">{error}</p>}
-            <button className="btn btn-orange" type="submit">Book now on WhatsApp</button>
+            {status === 'sent' ? <div className="cb-sent" role="status">
+              <strong>Booking request received.</strong>
+              <p>Your quote for the {name} is on its way to your WhatsApp now. Reply there with a photo of your Emirates ID (or passport) and driving licence to confirm.</p>
+            </div> : <>
+              <div className="bk-field"><label htmlFor="cb-name">Full name</label>
+                <input id="cb-name" className="cb-input" autoComplete="name" value={guest.name} onChange={(e) => { setGuest((g) => ({ ...g, name: e.target.value })); setError(''); }} /></div>
+              <div className="bk-field"><label htmlFor="cb-phone">WhatsApp number</label>
+                <input id="cb-phone" className="cb-input" type="tel" inputMode="tel" autoComplete="tel" placeholder="050 123 4567" value={guest.phone} onChange={(e) => { setGuest((g) => ({ ...g, phone: e.target.value })); setError(''); }} /></div>
+              <label className="bk-same"><input type="checkbox" checked={guest.consent} onChange={(e) => { setGuest((g) => ({ ...g, consent: e.target.checked })); setError(''); }} />
+                <span className="bk-tick"><Icon name="check" size={13} /></span>Send my quote and booking updates on WhatsApp</label>
+              {error && <p className="bk-error" role="alert">{error}</p>}
+              <button className="btn btn-orange" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Get my instant quote'}</button>
+              <a className="cb-wa" href={'https://wa.me/971505259245?text=' + encodeURIComponent(whatsappText({ ...form, dropoff: form.same ? form.pickup : form.dropoff }))} target="_blank" rel="noreferrer">Or book on WhatsApp</a>
+            </>}
             <p className="cb-note">Free cancellation up to 24 hours before pickup. Or call <a href={call}>{phone}</a>.</p>
           </form>
         </aside>

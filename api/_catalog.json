@@ -1,0 +1,163 @@
+{
+ "fleet": [
+  [
+   "MG ZS",
+   "Standard SUV",
+   5,
+   [
+    88,
+    532,
+    2280
+   ],
+   "mg-zs"
+  ],
+  [
+   "Mitsubishi ASX",
+   "Standard SUV",
+   5,
+   [
+    89,
+    539,
+    2130
+   ],
+   "mitsubishi-asx"
+  ],
+  [
+   "JAC J7",
+   "Large Car",
+   5,
+   [
+    100,
+    602,
+    2340
+   ],
+   "jac-j7"
+  ],
+  [
+   "Mitsubishi Xpander Prime",
+   "Van",
+   7,
+   [
+    176,
+    1057,
+    2670
+   ],
+   "mitsubishi-xpander"
+  ],
+  [
+   "Citroen C5",
+   "Standard SUV",
+   5,
+   [
+    104,
+    623,
+    2400
+   ],
+   "citroen-c5"
+  ],
+  [
+   "Mitsubishi Eclipse Cross",
+   "Standard SUV",
+   5,
+   [
+    104,
+    672,
+    2460
+   ],
+   "mitsubishi-eclipse-cross"
+  ],
+  [
+   "Citroen C3",
+   "Standard SUV",
+   5,
+   [
+    85,
+    539,
+    1800
+   ],
+   "citroen-c3"
+  ],
+  [
+   "MG3",
+   "Small",
+   5,
+   [
+    77,
+    455,
+    1500
+   ],
+   "mg3"
+  ],
+  [
+   "Mitsubishi Attrage Prime",
+   "Small",
+   5,
+   [
+    74,
+    448,
+    1470
+   ],
+   "mitsubishi-attrage"
+  ],
+  [
+   "MG5 Plus",
+   "Medium",
+   5,
+   [
+    81,
+    483,
+    1680
+   ],
+   "mg5-plus"
+  ],
+  [
+   "Hyundai Accent",
+   "Medium",
+   5,
+   [
+    93,
+    553,
+    1950
+   ],
+   "hyundai-accent"
+  ],
+  [
+   "Hyundai Tucson",
+   "Standard SUV",
+   5,
+   [
+    119,
+    714,
+    2670
+   ],
+   "hyundai-tucson"
+  ]
+ ],
+ "extras": [
+  [
+   "Full insurance (SCDW)",
+   35,
+   300
+  ],
+  [
+   "Child seat (9–18 kg)",
+   25,
+   200
+  ],
+  [
+   "Baby seat (0–13 kg)",
+   25,
+   200
+  ],
+  [
+   "Booster (15–45 kg)",
+   25,
+   200
+  ],
+  [
+   "Additional driver",
+   25,
+   200
+  ]
+ ]
+}

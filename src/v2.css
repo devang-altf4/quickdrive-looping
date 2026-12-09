@@ -187,3 +187,11 @@
 .similar-card img { height: auto; }
 body:has(.car-page) .site-header { background: #0e0e0ff2; box-shadow: 0 1px #efe9e121; }
 @media (max-width: 899px) { .rail-head { flex-direction: row !important; justify-content: space-between; } }
+
+/* Car page: booking goes to the CRM */
+.cb-input { width: 100%; padding: 12px 14px; border: 1px solid #0e0e0f2e; border-radius: 10px; background: #fff; color: #0e0e0f; font: inherit; }
+.cb-input:focus { outline: 2px solid #ea8915; outline-offset: 1px; }
+.cb-wa { display: block; margin-top: 10px; text-align: center; font-size: 14px; color: inherit; opacity: .75; }
+.cb-sent { padding: 16px; border-radius: 12px; background: #ea89151a; border: 1px solid #ea891566; }
+.cb-sent p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
+.car-book button[disabled] { opacity: .6; cursor: progress; }
