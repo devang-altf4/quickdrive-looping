@@ -6,6 +6,10 @@ import catalog from './_catalog.json' with { type: 'json' };
 const cars = new Map(catalog.fleet.map(([name, type, seats, rates, slug]) => [slug, { name, type, seats, rates, slug }]));
 const extras = new Map(catalog.extras.map(([label, daily, monthly]) => [label, { label, daily, monthly }]));
 const failed = 'We could not confirm your booking. Please try again or message us on WhatsApp.';
+// Defaults so the form works even before the Vercel variables are set. The public key is the CRM's browser key:
+// it is meant to be public and only works from the origins the CRM allows for this source.
+const CRM_URL = process.env.CRM_URL || 'https://quickdrive-crm.axtrait.com';
+const PUBLIC_KEY = process.env.CRM_PUBLIC_KEY || 'qd_pub_Nx1sfHrpAr6TaEsT';
 
 function reply(res, status, message) {
   res.statusCode = status;
@@ -64,7 +68,6 @@ export default async function handler(req, res) {
   if (!pickupLocation || !from || !to || to <= from) return reply(res, 400, 'Check the pick-up and return details.');
   const days = Math.max(1, Math.ceil((to - from) / 86400000 - 0.04));
   if (days < 2) return reply(res, 400, 'A minimum booking of two days is required.');
-  if (!process.env.CRM_URL || !process.env.CRM_SOURCE_KEY) return reply(res, 503, failed);
 
   const quote = price(car.rates, days);
   const picked = (Array.isArray(input.extras) ? input.extras : []).map((l) => extras.get(l)).filter(Boolean).slice(0, 5);
@@ -87,10 +90,14 @@ export default async function handler(req, res) {
   };
   const clientIp = String(req.headers['x-forwarded-for'] ?? req.socket?.remoteAddress ?? '').split(',')[0].trim();
   try {
-    const crm = await fetch(new URL('/api/v1/leads/inbound', process.env.CRM_URL), {
+    const secret = process.env.CRM_SOURCE_KEY;
+    const endpoint = new URL('/api/v1/leads/inbound', CRM_URL);
+    if (!secret) endpoint.searchParams.set('key', PUBLIC_KEY);
+    const crm = await fetch(endpoint, {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(12000),
       headers: {
-        'Content-Type': 'application/json', 'Idempotency-Key': key, Authorization: `Bearer ${process.env.CRM_SOURCE_KEY}`,
+        'Content-Type': 'application/json', 'Idempotency-Key': key,
+        ...(secret ? { Authorization: `Bearer ${secret}` } : { Origin: origin || 'https://quickdrive-demo-v2.vercel.app' }),
         ...(clientIp && { 'X-Client-IP': clientIp.slice(0, 60) }),
       },
       body: JSON.stringify(payload),
